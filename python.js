@@ -2,35 +2,34 @@ import { PythonShell } from 'python-shell'
 
 export default class python {
   constructor(pythonDir) {
-    this.uncompyle6_installed = false
-    this.install_uncompyle6 = this.install_uncompyle6.bind(this)
-
     PythonShell.defaultOptions = {
       mode: 'text',
       pythonPath: `${pythonDir}/python.exe`,
       scriptPath: `${__dirname}`,
     };
   }
-  install_uncompyle6(callback) {
-    if (!this.uncompyle6_installed) {
-      PythonShell.run('/python-uncompyle6-master/setup.py', { args: [ 'install' ] }, (err, results) => {
-        if (err) throw err;
-        console.log('Finished!!', results);
-        this.uncompyle6_installed = true
-        callback()
-      });
-      return;
-    }
-    callback()
+
+  decompile(dir,callback) {
+    PythonShell.run('decompiler.py', { args: [ '-s', dir, '-d' , `${dir}/decompiled` ] }, (err, results) => {
+      if (err) throw err;
+      callback(err, results)
+    });
   }
 
-  decompile(file, callback) {
-    this.install_uncompyle6(() => {
-      PythonShell.run('decompile.py', { args: [ file ] }, (err, results) => {
-        if (err) throw err;
-        console.log('finished decompiling mc_file_io.py', results);
-        callback()
-      });
-    })
+  compile(file, callback) {
+    // ..\Pythontest\python.exe -O -m py_compile ~\AppData\Local\Temp\mcc_orangeboxremover\decompiled\mc_injections.py
+    PythonShell.run('compile.py', { args: [ file ] }, (err, results) => {
+      if (err) throw err;
+      callback(err, results)
+    });
+  }
+
+  validPythonPath() {
+    const version = PythonShell.getVersionSync(PythonShell.defaultOptions.pythonPath)
+    const match = version.match(/[3.7.0]/g)
+    if (match === false) {
+      return false
+    }
+    return match[0] == '3' && match[2] == '7' && match[4] == '0'
   }
 }

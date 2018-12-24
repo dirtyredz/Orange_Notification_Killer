@@ -19,12 +19,27 @@ const buttons = {
   submit: form.querySelector('button[type="submit"]'),
 };
 
-ipcRenderer.on('did-finish-load', () => {
+ipcRenderer.on('did-finish-load', (sender, settings) => {
     setApplicationMenu();
+    inputs.python.value = settings.python
+    inputs.mccmdcenter.value = settings.mccmdcenter
 });
 
-ipcRenderer.on('processing-did-succeed', (event, html) => {
-    shell.openExternal(`file://${html}`);
+ipcRenderer.on('message', (sender,message) => {
+  var node = document.createElement("LI");                 // Create a <li> node
+  var textnode = document.createTextNode(message);         // Create a text node
+  node.appendChild(textnode);                              // Append the text to <li>
+  document.getElementById("messages").appendChild(node);     // Append <li> to <ul> with id="myList"
+  console.log(message)
+});
+
+// ipcRenderer.on('processing-did-succeed', (event, html) => {
+//     shell.openExternal(`file://${html}`);
+//     console.log(settings)
+// });
+
+ipcRenderer.on('complete', (event, error) => {
+  buttons.submit.disabled = false
 });
 
 ipcRenderer.on('processing-did-fail', (event, error) => {
@@ -34,9 +49,9 @@ ipcRenderer.on('processing-did-fail', (event, error) => {
 
 buttons.python.addEventListener('click', () => {
     const directory = dialog.showOpenDialog({
-        properties: ['openDirectory'],
+      defaultPath: inputs.python.value,
+      properties: ['openDirectory'],
     });
-    console.log(directory)
     if (directory) {
         inputs.python.value = directory;
     }
@@ -44,6 +59,7 @@ buttons.python.addEventListener('click', () => {
 
 buttons.mccmdcenter.addEventListener('click', () => {
   const file = dialog.showOpenDialog({
+    defaultPath: inputs.mccmdcenter.value,
     filters: [
       { name: 'ts4script', extensions: ['ts4script'] },
       { name: 'All Files', extensions: ['*'] }
@@ -52,7 +68,6 @@ buttons.mccmdcenter.addEventListener('click', () => {
       'openFile',
     ]
   })
-  console.log(file)
   if (file) {
     inputs.mccmdcenter.value = file;
   }
@@ -60,7 +75,11 @@ buttons.mccmdcenter.addEventListener('click', () => {
 
 form.addEventListener('submit', (event) => {
     event.preventDefault();
-    console.log(inputs)
+    buttons.submit.disabled = true
+    var myNode = document.getElementById("messages")
+    while (myNode.firstChild) {
+      myNode.removeChild(myNode.firstChild);
+    }
     ipcRenderer.send('did-submit-form', {
         python: inputs.python.value,
         mccmdcenter: inputs.mccmdcenter.value,
