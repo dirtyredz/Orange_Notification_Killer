@@ -3,8 +3,10 @@
     "tagName": "v${version}"
   },
   "increment": "conventional:angular",
-
   "github": {
     "release": true
+  },
+  "npm": {
+    "publish": false
   }
 }
