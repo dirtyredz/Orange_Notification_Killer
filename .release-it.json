@@ -4,8 +4,7 @@
   },
   "increment": "conventional:angular",
   "github": {
-    "release": true,
-    "assets" : ["release/*.exe"]
+    "release": true
   },
   "npm": {
     "publish": false
