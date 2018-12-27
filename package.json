@@ -1,6 +1,6 @@
 {
   "name": "orange_notification_killer",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Removes the orange box notification from MCC",
   "scripts": {
     "release": "npm run build && npm run release-github",
