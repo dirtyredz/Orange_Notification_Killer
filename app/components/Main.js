@@ -62,6 +62,7 @@ export default class Main extends Component {
   render() {
     return (
       <form onSubmit={this.handleSubmit}>
+        <span>{this.props.version}</span>
         <div className="row">
           <div className="medium-12 columns">
             <h1>
