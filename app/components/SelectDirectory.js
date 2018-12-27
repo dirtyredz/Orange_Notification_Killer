@@ -12,12 +12,10 @@ export default class SelectDirectory extends Component {
     this.Input = React.createRef();
   }
   handleClick() {
-    console.log(this.props)
     const directory = dialog.showOpenDialog({
       defaultPath: this.props.value,
       properties: ['openDirectory'],
     });
-    console.log(directory)
     if (directory) {
       this.Input.current.value = directory;
       this.props.updateDirectory(directory[0])

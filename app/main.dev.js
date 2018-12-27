@@ -1,11 +1,13 @@
 import { app, BrowserWindow, ipcMain } from 'electron'
-import os from 'os'
 import fs from 'fs'
 import settings from 'electron-settings'
 import zip from './utils/zip'
 import {default as pythonHandler} from './utils/python'
 import log from 'electron-log';
 import { autoUpdater } from "electron-updater"
+import MenuBuilder from './menu';
+import path from 'path'
+import MyPackage from '../package.json'
 
 export default class AppUpdater {
   constructor() {
@@ -15,11 +17,15 @@ export default class AppUpdater {
   }
 }
 
+const appName = MyPackage.build.productName;
+app.setName(appName);
+const tempDir = path.join(app.getPath('temp'), app.getName())
+const appData = app.getPath('appData');
+app.setPath('userData', path.join(appData, appName));
+
 // Keep a global reference of the window object, if you don't, the window will
 // be closed automatically when the JavaScript object is garbage collected.
 let mainWindow;
-const tempDir = `${os.tmpdir()}/Orange_Notification_Killer`
-
 function createWindow() {
   mainWindow = new BrowserWindow({ width: 800, height: 800 });
   mainWindow.loadURL(`file://${__dirname}/index.html`);
@@ -45,7 +51,6 @@ function sendMessage(message) {
 function handleSubmission() {
   ipcMain.on('did-submit-form', (event, argument) => {
     const { python, mccmdcenter } = argument;
-    console.log(python)
     const Python = new pythonHandler(python)
     const Zip = new zip()
 
@@ -82,7 +87,7 @@ function handleSubmission() {
         sendMessage('Decompile Complete')
 
         // do stuff to file
-        Python.replaceLines(`${tempDir}/decompiled/mc_injections.py`,
+        Python.replaceLines(path.join(tempDir, 'decompiled', 'mc_injections.py'),
           /ErrorNotificationPost.show_mc_error_happened_notification/g,
           'x=1#ErrorNotificationPost.show_mc_error_happened_notification'
           ,(err) => {
@@ -95,8 +100,16 @@ function handleSubmission() {
               sendMessage('Compilation complete.')
 
               // Remove unused files
-              fs.unlinkSync(`${tempDir}/mc_injections.pyc`)
-              fs.copyFileSync(`${tempDir}/decompiled/__pycache__/mc_injections.cpython-37.pyc`,`${tempDir}/mc_injections.pyc`)
+              fs.unlinkSync(path.join(tempDir, 'mc_injections.pyc'))
+              fs.copyFileSync(
+                path.join(
+                  tempDir,
+                  'decompiled',
+                  '__pycache__',
+                  'mc_injections.cpython-37.pyc'
+                ),
+                path.join(tempDir, 'mc_injections.pyc')
+              )
               Python.clearCompiled(() => {
                 sendMessage(`Deleting old: ${mccmdcenter}`)
                 fs.unlinkSync(mccmdcenter)
@@ -124,6 +137,10 @@ function handleSubmission() {
 app.on('ready', () => {
   createWindow();
   handleSubmission();
+
+  const menuBuilder = new MenuBuilder(mainWindow);
+  menuBuilder.buildMenu();
+
   new AppUpdater();
 });
 

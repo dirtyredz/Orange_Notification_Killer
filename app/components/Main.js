@@ -2,7 +2,6 @@ import React, { Component } from 'react'
 import { ipcRenderer, remote } from 'electron'
 import SelectDirectory from './SelectDirectory'
 import SelectFile from './SelectFile'
-import setApplicationMenu from '../menu'
 
 export default class Main extends Component {
   constructor() {
@@ -20,7 +19,6 @@ export default class Main extends Component {
   }
   componentDidMount() {
     ipcRenderer.on('did-finish-load', (sender, settings) => {
-      setApplicationMenu();
       this.setState({
         PythonDirectory: settings.python,
         TS4ScriptFile: settings.mccmdcenter
@@ -33,7 +31,6 @@ export default class Main extends Component {
       node.appendChild(textnode);
       const MessagesUL = this.Messages.current
       MessagesUL.appendChild(node);
-      console.log(message)
     });
 
     ipcRenderer.on('complete', (event, error) => {
@@ -41,7 +38,6 @@ export default class Main extends Component {
     });
 
     ipcRenderer.on('processing-did-fail', (event, error) => {
-      console.error(error);
       alert('Failed :\'(');
     });
   }

@@ -1,21 +1,22 @@
 import { PythonShell } from 'python-shell'
 import rimraf from 'rimraf'
 import fs from 'fs'
+import path from 'path'
 
 export default class python {
   constructor(pythonDir) {
     PythonShell.defaultOptions = {
       mode: 'text',
-      pythonPath: `${pythonDir}/python.exe`,
-      scriptPath: `${__dirname}/../python`,
+      pythonPath: path.join(pythonDir, 'python.exe'),
+      scriptPath: path.join(__dirname, 'python'),
     };
-    this.decompiledPath = "/decompiled"
+    this.decompiledPath = "decompiled"
     this.rootCompiled = false
   }
 
   decompile(dir,callback) {
     this.rootCompiled = dir
-    PythonShell.run('decompiler.py', { args: [ '-s', dir, '-d' , `${dir}${this.decompiledPath}` ] }, (err, results) => {
+    PythonShell.run('decompiler.py', { args: [ '-s', dir, '-d' , path.join(this.rootCompiled, this.decompiledPath) ] }, (err, results) => {
       if (err) throw err;
       callback(err, results)
     });
@@ -24,14 +25,14 @@ export default class python {
   compile(file, callback) {
     if (this.rootCompiled) {
       // ..\Pythontest\python.exe -O -m py_compile ~\AppData\Local\Temp\mcc_orangeboxremover\decompiled\mc_injections.py
-      PythonShell.run('compile.py', { args: [ `${this.rootCompiled}${this.decompiledPath}/${file}` ] }, (err, results) => {
+      PythonShell.run('compile.py', { args: [ path.join(this.rootCompiled, this.decompiledPath, file) ] }, (err, results) => {
         if (err) { throw err }
 
         // If the compiled file does not exsist assume a compilation error.
         const FileName = file.split('.')[0]
-        if (!fs.existsSync(`${this.rootCompiled}${this.decompiledPath}/__pycache__/${FileName}.cpython-37.pyc`)) {
+        if (!fs.existsSync(path.join(this.rootCompiled, this.decompiledPath, '__pycache__', `${FileName}.cpython-37.pyc`))) {
           callback(new Error(`Failed to compile:
-${this.rootCompiled}/${file}
+${path.join(this.rootCompiled, file)}
 ${results}`))
           return;
         }
@@ -44,7 +45,7 @@ ${results}`))
 
   clearCompiled(callback) {
     if (this.rootCompiled) {
-      rimraf(`${this.rootCompiled}${this.decompiledPath}`, callback);
+      rimraf(path.join(this.rootCompiled, this.decompiledPath), callback);
     } else {
       throw new Error('decompile command has not been run previous')
     }

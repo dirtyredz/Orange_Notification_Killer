@@ -1,66 +1,106 @@
-const { remote, shell } = require('electron');
-const { Menu } = remote;
+import { Menu, shell } from 'electron'
 
-module.exports = () => {
-  const template = [
-    {
-      label: 'Debug',
-      submenu: [
-        {
-          label: 'Reload',
-          accelerator: 'CmdOrCtrl+R',
-          click(item, focusedWindow) {
-            if (focusedWindow) {
-              focusedWindow.reload();
-            }
-          },
-        },
-        {
-          label: 'Toggle Developer Tools',
-          accelerator: process.platform === 'darwin' ? 'Alt+Command+I' : 'Ctrl+Shift+I',
-          click(item, focusedWindow) {
-            if (focusedWindow) {
-              focusedWindow.webContents.toggleDevTools();
-            }
-          },
-        },
-      ],
-    },
-  ];
-
-  if (process.platform === 'darwin') {
-    const name = remote.app.getName();
-    template.unshift({
-      label: name,
-      submenu: [
-        {
-          role: 'about',
-        },
-        {
-          type: 'separator',
-        },
-        {
-          type: 'separator',
-        },
-        {
-          role: 'hide',
-        },
-        {
-          role: 'hideothers',
-        },
-        {
-          role: 'unhide',
-        },
-        {
-          type: 'separator',
-        },
-        {
-          role: 'quit',
-        },
-      ],
-    });
+export default class MenuBuilder {
+  constructor(mainWindow) {
+    this.mainWindow = mainWindow;
+    this.menuTemplate = this.buildDefaultTemplate()
   }
 
-  const menu = Menu.buildFromTemplate(template);
-  Menu.setApplicationMenu(menu);
-};
+  buildMenu() {
+    if (
+      process.env.NODE_ENV === 'development' ||
+      process.env.DEBUG_PROD === 'true'
+    ) {
+      this.menuTemplate = [
+        ...this.menuTemplate,
+        ...this.buildDevelopmentTemplate()
+      ]
+    }
+
+    const menu = Menu.buildFromTemplate(this.menuTemplate);
+    Menu.setApplicationMenu(menu);
+
+    return menu;
+  }
+
+  buildDevelopmentTemplate() {
+    const template = [
+      {
+        label: 'Debug',
+        submenu: [
+          {
+            label: 'Reload',
+            accelerator: 'CmdOrCtrl+R',
+            click(item, focusedWindow) {
+              if (focusedWindow) {
+                focusedWindow.reload();
+              }
+            },
+          },
+          {
+            label: 'Toggle Developer Tools',
+            accelerator: process.platform === 'darwin' ? 'Alt+Command+I' : 'Ctrl+Shift+I',
+            click(item, focusedWindow) {
+              if (focusedWindow) {
+                focusedWindow.webContents.toggleDevTools();
+              }
+            },
+          },
+        ],
+      }
+    ]
+
+    return template
+  }
+
+  buildDefaultTemplate() {
+    const templateDefault = [
+      {
+        label: '&File',
+        submenu: [
+          {
+            label: '&Close',
+            accelerator: 'Ctrl+W',
+            click: () => {
+              this.mainWindow.close();
+            }
+          }
+        ]
+      },
+      {
+        label: '&View',
+        submenu:
+          [
+            {
+              label: 'Toggle &Full Screen',
+              accelerator: 'F11',
+              click: () => {
+                this.mainWindow.setFullScreen(
+                  !this.mainWindow.isFullScreen()
+                );
+              }
+            }
+          ]
+      },
+      {
+        label: 'Help',
+        submenu: [
+          {
+            label: 'Github',
+            click() {
+              shell.openExternal('https://github.com/dirtyredz/Orange_Notification_Killer');
+            }
+          },
+          {
+            label: 'Issues',
+            click() {
+              shell.openExternal('https://github.com/dirtyredz/Orange_Notification_Killer/issues');
+            }
+          }
+        ]
+      }
+    ];
+
+    return templateDefault;
+  }
+}

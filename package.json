@@ -11,7 +11,9 @@
     "build-main": "cross-env NODE_ENV=production webpack --config ./configs/webpack.config.main.prod.babel.js --colors",
     "build-renderer": "cross-env NODE_ENV=production webpack --config ./configs/webpack.config.renderer.prod.babel.js --colors",
     "prestart": "npm run  build",
-    "start": "cross-env NODE_ENV=production electron ./app/main.prod.js"
+    "start": "cross-env NODE_ENV=production electron ./app/main.prod.js",
+    "start-dev": "cross-env DEBUG_PROD=true npm run start",
+    "dev": "echo \"Error: no dev configs setup yet\" && exit 1"
   },
   "author": "Digitalredz | Dirtyredz",
   "license": "MIT",
