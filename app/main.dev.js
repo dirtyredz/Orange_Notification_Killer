@@ -4,6 +4,16 @@ import fs from 'fs'
 import settings from 'electron-settings'
 import zip from './utils/zip'
 import {default as pythonHandler} from './utils/python'
+import log from 'electron-log';
+import { autoUpdater } from "electron-updater"
+
+export default class AppUpdater {
+  constructor() {
+    log.transports.file.level = 'info';
+    autoUpdater.logger = log;
+    autoUpdater.checkForUpdatesAndNotify();
+  }
+}
 
 // Keep a global reference of the window object, if you don't, the window will
 // be closed automatically when the JavaScript object is garbage collected.
@@ -114,6 +124,7 @@ function handleSubmission() {
 app.on('ready', () => {
   createWindow();
   handleSubmission();
+  new AppUpdater();
 });
 
 app.on('window-all-closed', () => {

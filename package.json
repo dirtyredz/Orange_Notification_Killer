@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Removes the orange box notification from MCC",
   "scripts": {
+    "release": "npm run build",
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "concurrently \"npm run build-main\" \"npm run build-renderer\"",
     "package": "npm run build && electron-builder build --win --x64",
@@ -25,6 +26,7 @@
       "package.json"
     ],
     "win": {
+      "publish": ["github"],
       "target": [
         "nsis"
       ]
@@ -57,7 +59,9 @@
   },
   "dependencies": {
     "archiver": "^3.0.0",
+    "electron-log": "^2.2.17",
     "electron-settings": "^3.2.0",
+    "electron-updater": "^4.0.6",
     "is-zip-file": "^1.0.2",
     "python-shell": "^1.0.6",
     "react": "^16.3.0",
