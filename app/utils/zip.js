@@ -54,12 +54,18 @@ export default class Zip {
   }
 
   cleanTemp(source, callback) {
+    if (!fs.existsSync(source)) {
+      fs.mkdirSync(source);
+      callback()
+      return
+    }
     fs.readdir(source, (err, files) => {
       if (err) throw err;
       // keep track of how many we have to go.
       let remaining = files.length;
       if ( remaining == 0 ) {
         callback()
+        return
       }
       for (const file of files) {
         fs.unlinkSync(path.join(source, file), err => {
@@ -68,6 +74,7 @@ export default class Zip {
         remaining -= 1;
         if ( remaining == 0 ) {
           callback()
+          return
         }
       }
     });

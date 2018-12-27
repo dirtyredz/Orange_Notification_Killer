@@ -1,3 +1,6 @@
-/node_modules/
-/__pycache__/
-/dist/
+node_modules/
+__pycache__/
+app/dist/
+app/main.prod.js
+app/main.prod.js.map
+release/

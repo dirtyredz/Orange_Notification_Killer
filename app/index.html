@@ -1,60 +1,51 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="foundation.css">
-    <style>
-      body {
-        margin: 3rem;
-        cursor: default;
+  <meta charset="UTF-8">
+  <script>
+    (function() {
+      if (!process.env.HOT) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = './dist/style.css';
+        // HACK: Writing the script path should be done with webpack
+        document.getElementsByTagName('head')[0].appendChild(link);
       }
-    </style>
+    }());
+  </script>
+  <style>
+    body {
+      margin: 3rem;
+      cursor: default;
+    }
+  </style>
 </head>
 <body>
-<form>
-    <div class="row">
-        <div class="medium-12 columns">
-            <h1>Orange Notification Killer</h1>
-            <h5 style="color: #808080;">Made with love, for my wife Lorelei.</h5>
-        </div>
-    </div>
-    <br />
-    <div class="row">
-        <div class="medium-12 columns">
-            <label>
-                Python Path
-                <span class="input-group">
-                    <input class="input-group-field" type="text" name="python" placeholder="/path/to/your/python/directory">
-                    <span class="input-group-button">
-                        <button class="button" type="button" id="chooseSource">Choose Directory</button>
-                    </span>
-                </span>
-            </label>
-            <label>
-                MC_Cmd_Center.t4script
-                <span class="input-group">
-                    <input class="input-group-field" type="text" name="mccmdcenter" placeholder="/path/to/your/mc_cmd_center.t4script">
-                    <span class="input-group-button">
-                        <button class="button" type="button" id="chooseDestination">Choose File</button>
-                    </span>
-                </span>
-            </label>
-        </div>
-    </div>
-    <div class="row">
-        <div class="medium-12 columns">
-            <button class="large expanded button" type="submit">Apply</button>
-        </div>
-    </div>
-    <div class="row">
-      <div class="medium-12 columns">
-          <ul id="messages"></ul>
-      </div>
-  </div>
-</form>
+  <div id="root"></div>
 </body>
-<script>
-    // You can also require other files to run in this process
-    require('./renderer.js')
-</script>
+  <script>
+    {
+      const scripts = [];
+
+      // Dynamically insert the DLL script in development env in the
+      // renderer process
+      if (process.env.NODE_ENV === 'development') {
+        scripts.push('../dll/renderer.dev.dll.js');
+      }
+
+      // Dynamically insert the bundled app script in the renderer process
+      const port = process.env.PORT || 1212;
+      scripts.push(
+        (process.env.HOT)
+          ? 'http://localhost:' + port + '/dist/renderer.dev.js'
+          : './dist/renderer.prod.js'
+      );
+
+      document.write(
+        scripts
+          .map(script => `<script defer src="${script}"><\/script>`)
+          .join('')
+      );
+    }
+  </script>
 </html>

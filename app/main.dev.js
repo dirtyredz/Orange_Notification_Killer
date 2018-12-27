@@ -12,7 +12,7 @@ const tempDir = `${os.tmpdir()}/Orange_Notification_Killer`
 
 function createWindow() {
   mainWindow = new BrowserWindow({ width: 800, height: 800 });
-  mainWindow.loadURL(`file://${__dirname}/app/index.html`);
+  mainWindow.loadURL(`file://${__dirname}/index.html`);
   mainWindow.on('closed', () => {
     // Dereference the window object, usually you would store windows
     // in an array if your app supports multi windows, this is the time
@@ -35,6 +35,7 @@ function sendMessage(message) {
 function handleSubmission() {
   ipcMain.on('did-submit-form', (event, argument) => {
     const { python, mccmdcenter } = argument;
+    console.log(python)
     const Python = new pythonHandler(python)
     const Zip = new zip()
 
