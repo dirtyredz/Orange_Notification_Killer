@@ -9,8 +9,8 @@ const setApplicationMenu = require('./menu');
 const form = document.querySelector('form');
 
 const inputs = {
-    python: form.querySelector('input[name="python"]'),
-    mccmdcenter: form.querySelector('input[name="mccmdcenter"]'),
+  python: form.querySelector('input[name="python"]'),
+  mccmdcenter: form.querySelector('input[name="mccmdcenter"]'),
 };
 
 const buttons = {
@@ -20,16 +20,16 @@ const buttons = {
 };
 
 ipcRenderer.on('did-finish-load', (sender, settings) => {
-    setApplicationMenu();
-    inputs.python.value = settings.python
-    inputs.mccmdcenter.value = settings.mccmdcenter
+  setApplicationMenu();
+  inputs.python.value = settings.python
+  inputs.mccmdcenter.value = settings.mccmdcenter
 });
 
 ipcRenderer.on('message', (sender,message) => {
-  var node = document.createElement("LI");                 // Create a <li> node
-  var textnode = document.createTextNode(message);         // Create a text node
-  node.appendChild(textnode);                              // Append the text to <li>
-  document.getElementById("messages").appendChild(node);     // Append <li> to <ul> with id="myList"
+  var node = document.createElement("LI");
+  var textnode = document.createTextNode(message);
+  node.appendChild(textnode);
+  document.getElementById("messages").appendChild(node);
   console.log(message)
 });
 
@@ -43,18 +43,18 @@ ipcRenderer.on('complete', (event, error) => {
 });
 
 ipcRenderer.on('processing-did-fail', (event, error) => {
-    console.error(error);
-    alert('Failed :\'(');
+  console.error(error);
+  alert('Failed :\'(');
 });
 
 buttons.python.addEventListener('click', () => {
-    const directory = dialog.showOpenDialog({
-      defaultPath: inputs.python.value,
-      properties: ['openDirectory'],
-    });
-    if (directory) {
-        inputs.python.value = directory;
-    }
+  const directory = dialog.showOpenDialog({
+    defaultPath: inputs.python.value,
+    properties: ['openDirectory'],
+  });
+  if (directory) {
+      inputs.python.value = directory;
+  }
 });
 
 buttons.mccmdcenter.addEventListener('click', () => {
@@ -74,14 +74,14 @@ buttons.mccmdcenter.addEventListener('click', () => {
 });
 
 form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    buttons.submit.disabled = true
-    var myNode = document.getElementById("messages")
-    while (myNode.firstChild) {
-      myNode.removeChild(myNode.firstChild);
-    }
-    ipcRenderer.send('did-submit-form', {
-        python: inputs.python.value,
-        mccmdcenter: inputs.mccmdcenter.value,
-    });
+  event.preventDefault();
+  buttons.submit.disabled = true
+  var myNode = document.getElementById("messages")
+  while (myNode.firstChild) {
+    myNode.removeChild(myNode.firstChild);
+  }
+  ipcRenderer.send('did-submit-form', {
+    python: inputs.python.value,
+    mccmdcenter: inputs.mccmdcenter.value,
+  });
 });

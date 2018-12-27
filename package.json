@@ -1,24 +1,33 @@
 {
-  "name": "mcc_orangeboxremover",
+  "name": "orange_notification_killer",
   "version": "1.0.0",
   "description": "Removes the orange box notification from MCC",
   "main": "main.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "electron -r babel-register .",
-    "go": "electron ."
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
   },
   "author": "Digitalredz | Dirtyredz",
   "license": "MIT",
   "devDependencies": {
-    "electron": "^4.0.0"
+    "electron": "^4.0.0",
+    "electron-builder": "^20.38.4"
+  },
+  "build": {
+    "appId": "com.orange_notification_killer",
+    "productName": "Orange Notification Killer",
+    "copyright": "Copyright © 2018 ${author}",
+    "win": {
+      "target": "nsis"
+    }
   },
   "dependencies": {
     "archiver": "^3.0.0",
     "babel-preset-es2015": "^6.3.13",
     "babel-preset-react": "^6.3.13",
     "babel-register": "^6.3.13",
-    "decompress": "^4.2.0",
     "electron-settings": "^3.2.0",
     "fs": "0.0.1-security",
     "is-zip-file": "^1.0.2",
@@ -27,7 +36,6 @@
     "react": "^15.3.2",
     "react-dom": "^15.3.2",
     "rimraf": "^2.6.2",
-    "unzip": "^0.1.11",
     "unzip2": "^0.2.5"
   }
 }
