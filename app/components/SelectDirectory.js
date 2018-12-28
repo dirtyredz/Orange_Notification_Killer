@@ -1,5 +1,7 @@
 import React, { Component } from 'react'
 import { remote } from 'electron'
+import Input from './Input'
+import Button from './Button'
 
 const { dialog } = remote;
 
@@ -26,23 +28,15 @@ export default class SelectDirectory extends Component {
       <label>
         Python Path
         <span className="input-group">
-          <input
-            className="input-group-field"
-            type="text" name="python"
+          <Input
+            name="python"
             placeholder="/path/to/your/python/directory"
             value={this.props.value}
             ref={this.Input}
           />
-          <span className="input-group-button">
-            <button
-              className="button"
-              type="button"
-              id="chooseSource"
-              onClick={this.handleClick}
-            >
-              Choose Directory
-            </button>
-          </span>
+          <Button onClick={this.handleClick}>
+            Choose Directory
+          </Button>
         </span>
       </label>
     )

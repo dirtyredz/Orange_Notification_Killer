@@ -1,5 +1,7 @@
 import React, { Component } from 'react'
 import { remote } from 'electron'
+import Input from './Input'
+import Button from './Button'
 
 const { dialog } = remote;
 
@@ -32,24 +34,15 @@ export default class SelectFile extends Component {
       <label>
         MC_Cmd_Center.t4script
         <span className="input-group">
-          <input
-            className="input-group-field"
-            type="text"
+          <Input
             name="mccmdcenter"
             placeholder="/path/to/your/mc_cmd_center.t4script"
             value={this.props.value}
             ref={this.Input}
           />
-          <span className="input-group-button">
-            <button
-              className="button"
-              type="button"
-              id="chooseDestination"
-              onClick={this.handleClick}
-            >
-              Choose File
-            </button>
-          </span>
+          <Button onClick={this.handleClick}>
+            Choose File
+          </Button>
         </span>
       </label>
     )

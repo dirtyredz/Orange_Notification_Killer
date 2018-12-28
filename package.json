@@ -1,6 +1,6 @@
 {
   "name": "orange_notification_killer",
-  "version": "1.0.8",
+  "version": "1.0.0",
   "description": "Removes the orange box notification from MCC",
   "scripts": {
     "del": "del release\\**",
@@ -73,6 +73,7 @@
     "react": "^16.3.0",
     "react-dom": "^16.3.0",
     "rimraf": "^2.6.2",
+    "styled-components": "^4.1.3",
     "unzip2": "^0.2.5"
   }
 }

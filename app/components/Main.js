@@ -1,7 +1,10 @@
 import React, { Component } from 'react'
-import { ipcRenderer, remote } from 'electron'
+import { ipcRenderer } from 'electron'
 import SelectDirectory from './SelectDirectory'
 import SelectFile from './SelectFile'
+import Version from './Version'
+import Button from './Button'
+import Row from './Row'
 
 export default class Main extends Component {
   constructor() {
@@ -58,52 +61,43 @@ export default class Main extends Component {
   render() {
     return (
       <form onSubmit={this.handleSubmit}>
-        <span>{this.props.version}</span>
-        <div className="row">
-          <div className="medium-12 columns">
-            <h1>
-              Orange Notification Killer
-            </h1>
-            <h5 style={{color: "#808080"}}>
-              Made with love, for my wife Lorelei.
-            </h5>
-          </div>
-        </div>
+        <Version />
+        <Row>
+          <h1>
+            Orange Notification Killer
+          </h1>
+          <h5 style={{color: "#808080"}}>
+            Made with love, for my wife Lorelei.
+          </h5>
+        </Row>
         <br />
-        <div className="row">
-          <div className="medium-12 columns">
-            <SelectDirectory
-              updateDirectory={(dir)=>{this.setState({PythonDirectory: dir})}}
-              value={this.state.PythonDirectory}
-              disabled={this.state.Processing}
-            />
-            <SelectFile
-              updateFile={(file)=>{this.setState({TS4ScriptFile: file})}}
-              value={this.state.TS4ScriptFile}
-              disabled={this.state.Processing}
-            />
-          </div>
-        </div>
-        <div className="row">
-          <div className="medium-12 columns">
-            <button
-              className="large expanded button"
-              type="submit"
-              disabled={this.state.Processing}
-            >
-              Apply
-            </button>
-          </div>
-        </div>
-        <div className="row">
-          <div className="medium-12 columns">
-            <ul
-              ref={this.Messages}
-              id="messages"
-            >
-            </ul>
-          </div>
-        </div>
+        <Row>
+          <SelectDirectory
+            updateDirectory={(dir)=>{this.setState({PythonDirectory: dir})}}
+            value={this.state.PythonDirectory}
+            disabled={this.state.Processing}
+          />
+          <SelectFile
+            updateFile={(file)=>{this.setState({TS4ScriptFile: file})}}
+            value={this.state.TS4ScriptFile}
+            disabled={this.state.Processing}
+          />
+        </Row>
+        <Row>
+          <Button
+            large
+            type="submit"
+          >
+            Apply
+          </Button>
+        </Row>
+        <Row>
+          <ul
+            ref={this.Messages}
+            id="messages"
+          >
+          </ul>
+        </Row>
       </form>
     )
   }

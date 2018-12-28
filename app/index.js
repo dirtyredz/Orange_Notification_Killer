@@ -1,10 +1,9 @@
 import React from 'react';
 import { render } from 'react-dom';
-import './global.css';
+// import './app.global.css';
 import Main from './components/Main'
-import MyPackage from '../package.json'
 
 render(
-  <Main version={MyPackage.version}/>,
+  <Main />,
   document.getElementById('root')
 );
