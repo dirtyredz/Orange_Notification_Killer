@@ -1,7 +1,9 @@
 import React, { Component } from 'react'
 import { remote } from 'electron'
+import styled from 'styled-components'
 import Input from './Input'
 import Button from './Button'
+import Label from './Label'
 
 const { dialog } = remote;
 
@@ -25,9 +27,9 @@ export default class SelectDirectory extends Component {
   }
   render() {
     return (
-      <label>
+      <Label>
         Python Path
-        <span className="input-group">
+        <SameLine>
           <Input
             name="python"
             placeholder="/path/to/your/python/directory"
@@ -37,8 +39,14 @@ export default class SelectDirectory extends Component {
           <Button onClick={this.handleClick}>
             Choose Directory
           </Button>
-        </span>
-      </label>
+        </SameLine>
+      </Label>
     )
   }
 }
+
+const SameLine = styled.span`
+  display: table;
+  width: 100%;
+  margin-bottom: 1rem;
+`

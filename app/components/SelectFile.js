@@ -1,8 +1,9 @@
 import React, { Component } from 'react'
 import { remote } from 'electron'
+import styled from 'styled-components'
 import Input from './Input'
 import Button from './Button'
-
+import Label from './Label'
 const { dialog } = remote;
 
 export default class SelectFile extends Component {
@@ -31,9 +32,9 @@ export default class SelectFile extends Component {
   }
   render() {
     return (
-      <label>
+      <Label>
         MC_Cmd_Center.t4script
-        <span className="input-group">
+        <SameLine className="input-group">
           <Input
             name="mccmdcenter"
             placeholder="/path/to/your/mc_cmd_center.t4script"
@@ -43,8 +44,14 @@ export default class SelectFile extends Component {
           <Button onClick={this.handleClick}>
             Choose File
           </Button>
-        </span>
-      </label>
+        </SameLine>
+      </Label>
     )
   }
 }
+
+const SameLine = styled.span`
+  display: table;
+  width: 100%;
+  margin-bottom: 1rem;
+`

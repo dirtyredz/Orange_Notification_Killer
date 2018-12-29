@@ -5,7 +5,9 @@ import SelectFile from './SelectFile'
 import Version from './Version'
 import Button from './Button'
 import Row from './Row'
-
+import sims4 from '../sims4.png'
+import styled, { createGlobalStyle  } from 'styled-components'
+import SimsTitle from './SimsTitle'
 export default class Main extends Component {
   constructor() {
     super()
@@ -60,45 +62,56 @@ export default class Main extends Component {
 
   render() {
     return (
-      <form onSubmit={this.handleSubmit}>
+      <React.Fragment>
+        <GlobalStyle src={sims4} />
+        <SimsTitle>
+          Orange Notification Killer
+        </SimsTitle>
+        <form onSubmit={this.handleSubmit}>
+          <Row>
+            <h5 style={{color: "#808080"}}>
+              Made with love, for my wife Lorelei.
+            </h5>
+          </Row>
+          <br />
+          <Row>
+            <SelectDirectory
+              updateDirectory={(dir)=>{this.setState({PythonDirectory: dir})}}
+              value={this.state.PythonDirectory}
+              disabled={this.state.Processing}
+            />
+            <SelectFile
+              updateFile={(file)=>{this.setState({TS4ScriptFile: file})}}
+              value={this.state.TS4ScriptFile}
+              disabled={this.state.Processing}
+            />
+          </Row>
+          <Row>
+            <Button
+              large
+              type="submit"
+            >
+              Apply
+            </Button>
+          </Row>
+          <Row>
+            <ul
+              ref={this.Messages}
+              id="messages"
+            >
+            </ul>
+          </Row>
+        </form>
         <Version />
-        <Row>
-          <h1>
-            Orange Notification Killer
-          </h1>
-          <h5 style={{color: "#808080"}}>
-            Made with love, for my wife Lorelei.
-          </h5>
-        </Row>
-        <br />
-        <Row>
-          <SelectDirectory
-            updateDirectory={(dir)=>{this.setState({PythonDirectory: dir})}}
-            value={this.state.PythonDirectory}
-            disabled={this.state.Processing}
-          />
-          <SelectFile
-            updateFile={(file)=>{this.setState({TS4ScriptFile: file})}}
-            value={this.state.TS4ScriptFile}
-            disabled={this.state.Processing}
-          />
-        </Row>
-        <Row>
-          <Button
-            large
-            type="submit"
-          >
-            Apply
-          </Button>
-        </Row>
-        <Row>
-          <ul
-            ref={this.Messages}
-            id="messages"
-          >
-          </ul>
-        </Row>
-      </form>
+      </React.Fragment>
     )
   }
 }
+
+const GlobalStyle = createGlobalStyle`
+  body {
+    font-family: "Lilita One", sans-serif;
+    background-image: ${props => "url(" + props.src + ")"};
+    background-size: 100% 100vh;
+  }
+`
