@@ -1,17 +1,14 @@
-import React, { Component } from 'react'
+import React from 'react'
 import styled from 'styled-components'
 
-export default class Input extends Component {
-  render() {
-    return (
-      <MyInput
-        type="text"
-        {...this.props}
-      />
-    )
-  }
+export default (props) => {
+  return (
+    <MyInput
+      type="text"
+      {...props}
+    />
+  )
 }
-
 const MyInput = styled.input`
   margin: 0;
   white-space: nowrap;

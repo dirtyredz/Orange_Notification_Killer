@@ -1,13 +1,11 @@
-import React, { Component } from 'react'
+import React from 'react'
 import MyPackage from '../../package.json'
 import styled from 'styled-components'
 
-export default class Version extends Component {
-  render() {
-    return (
-      <BottomRight>v{MyPackage.version}</BottomRight>
-    )
-  }
+export default () => {
+  return (
+    <BottomRight>v{MyPackage.version}</BottomRight>
+  )
 }
 
 const BottomRight = styled.span`
@@ -15,4 +13,5 @@ const BottomRight = styled.span`
   bottom: 0;
   right: 0;
   padding: 30px;
+  color: #a5a5a5;
 `;

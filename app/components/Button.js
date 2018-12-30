@@ -1,20 +1,22 @@
-import React, { Component } from 'react'
+import React from 'react'
 import styled from 'styled-components'
 
-export default class Button extends Component {
-  render() {
-    return (
-      <ButtonContainer className="input-group-button" large={this.props.large}>
-        <button
-        className="button"
-          type="button"
-          {...this.props}
-        >
-          {this.props.children}
-        </button>
-      </ButtonContainer>
-    )
-  }
+export default (props) => {
+  const {
+    large,
+    children,
+    ...rest
+  } = props
+  return (
+    <ButtonContainer large={large}>
+      <button
+        type="button"
+        {...rest}
+      >
+        {children}
+      </button>
+    </ButtonContainer>
+  )
 }
 
 const ButtonContainer = styled.span`
@@ -50,6 +52,12 @@ const ButtonContainer = styled.span`
     &:hover {
       color: #28ba22;
       transform: ${props => props.large ? "scale(1.02)" : "scale(1.10)"};
+    }
+    &:disabled:hover,
+    &:disabled {
+      color: grey;
+      transform: none;
+      cursor: not-allowed;
     }
   }
 `

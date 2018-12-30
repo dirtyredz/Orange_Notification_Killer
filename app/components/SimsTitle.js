@@ -1,17 +1,15 @@
-import React, { Component } from 'react'
+import React from 'react'
 import styled from 'styled-components'
 import GreyPlumbob from '../GreyPlumbob.png'
 
-export default class SimsTitle extends Component {
-  render() {
-    return (
-      <Title>
-        <Plumpop>
-          <img src={GreyPlumbob} width={30} height={45}/>
-        </Plumpop>&nbsp;<span>{this.props.children}</span>
-      </Title>
-    )
-  }
+export default (props) => {
+  return (
+    <Title>
+      <Plumpop>
+        <img src={GreyPlumbob} width={30} height={45}/>
+      </Plumpop>&nbsp;<span>{props.children}</span>
+    </Title>
+  )
 }
 
 const Title = styled.div`

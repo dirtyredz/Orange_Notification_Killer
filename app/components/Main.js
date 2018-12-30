@@ -90,6 +90,7 @@ export default class Main extends Component {
             <Button
               large
               type="submit"
+              disabled={this.state.Processing}
             >
               Apply
             </Button>

@@ -36,7 +36,10 @@ export default class SelectDirectory extends Component {
             value={this.props.value}
             ref={this.Input}
           />
-          <Button onClick={this.handleClick}>
+          <Button
+            disabled={this.props.disabled}
+            onClick={this.handleClick}
+          >
             Choose Directory
           </Button>
         </SameLine>
