@@ -86,6 +86,18 @@ export default class MenuBuilder {
         label: 'Help',
         submenu: [
           {
+            label: 'MC Command Center',
+            click() {
+              shell.openExternal('https://deaderpool-mccc.com/#/releases');
+            }
+          },
+          {
+            label: 'Python',
+            click() {
+              shell.openExternal('https://www.python.org/downloads/release/python-370/')
+            }
+          },
+          {
             label: 'Github',
             click() {
               shell.openExternal('https://github.com/dirtyredz/Orange_Notification_Killer');
