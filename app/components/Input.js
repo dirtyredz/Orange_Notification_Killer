@@ -1,14 +1,14 @@
 import React from 'react'
 import styled from 'styled-components'
 
-export default (props) => {
-  return (
-    <MyInput
-      type="text"
-      {...props}
-    />
-  )
-}
+const Input = React.forwardRef((props, ref) => (
+  <MyInput
+    type="text"
+    ref={ref}
+    {...props}
+  />
+));
+export default Input
 const MyInput = styled.input`
   margin: 0;
   white-space: nowrap;

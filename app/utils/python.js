@@ -53,6 +53,7 @@ ${results}`))
 
   validPythonPath() {
     const version = PythonShell.getVersionSync(PythonShell.defaultOptions.pythonPath)
+    console.log(version)
     const match = version.match(/[3.7.0]/g)
     if (match === false) {
       return false

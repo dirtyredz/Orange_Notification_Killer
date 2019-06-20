@@ -7,7 +7,7 @@
     "release": "npm run package",
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "concurrently \"npm run build-main\" \"npm run build-renderer\"",
-    "package": "del release\\** && npm run build && electron-builder build --win --x64 --publish always",
+    "package": "npm run build && electron-builder build --win --x64 --publish always",
     "build-main": "cross-env NODE_ENV=production webpack --config ./configs/webpack.config.main.prod.babel.js --colors",
     "build-renderer": "cross-env NODE_ENV=production webpack --config ./configs/webpack.config.renderer.prod.babel.js --colors",
     "prestart": "npm run  build",

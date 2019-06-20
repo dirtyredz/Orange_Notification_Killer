@@ -20,6 +20,7 @@ export default class SelectDirectory extends Component {
       defaultPath: this.props.value,
       properties: ['openDirectory'],
     });
+    console.log(directory)
     if (directory) {
       this.Input.current.value = directory;
       this.props.updateDirectory(directory[0])
