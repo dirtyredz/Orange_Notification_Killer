@@ -344,7 +344,7 @@ def decompile(srcFolder, destFolder, subFolder, pycFile, pyFile, prefix_filename
     try:
         # Try compiling the generated source, a syntax error in the source code
         # will throw an exception.
-        py_codeobj = compile(src_code, pyFile, 'exec')
+        py_codeobj = compile(src_code, pyFile, 'exec', 0, False, 2)
 
         # Get the code object from the .pyc file
         pyc_codeobj = get_codeobj_from_pyc(decompile_results.pycFilename)

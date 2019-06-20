@@ -99,31 +99,31 @@ function handleSubmission() {
               if (err) { mainWindow.webContents.send('complete'); throw err }
               sendMessage('Compilation complete.')
 
-              // Remove unused files
-              fs.unlinkSync(path.join(tempDir, 'mc_injections.pyc'))
-              fs.copyFileSync(
-                path.join(
-                  tempDir,
-                  'decompiled',
-                  '__pycache__',
-                  'mc_injections.cpython-37.pyc'
-                ),
-                path.join(tempDir, 'mc_injections.pyc')
-              )
-              Python.clearCompiled(() => {
-                sendMessage(`Deleting old: ${mccmdcenter}`)
-                fs.unlinkSync(mccmdcenter)
+              // // Remove unused files
+              // fs.unlinkSync(path.join(tempDir, 'mc_injections.pyc'))
+              // fs.copyFileSync(
+              //   path.join(
+              //     tempDir,
+              //     'decompiled',
+              //     '__pycache__',
+              //     'mc_injections.cpython-37.pyc'
+              //   ),
+              //   path.join(tempDir, 'mc_injections.pyc')
+              // )
+              // Python.clearCompiled(() => {
+              //   sendMessage(`Deleting old: ${mccmdcenter}`)
+              //   fs.unlinkSync(mccmdcenter)
 
-                // Package
-                sendMessage('Packaging MC Command Center.')
-                Zip.Pack(tempDir, mccmdcenter, (err, data) => {
-                  sendMessage(data.totalBytes + ' total bytes');
-                  sendMessage('Packaging Complete!');
+              //   // Package
+              //   sendMessage('Packaging MC Command Center.')
+              //   Zip.Pack(tempDir, mccmdcenter, (err, data) => {
+              //     sendMessage(data.totalBytes + ' total bytes');
+              //     sendMessage('Packaging Complete!');
 
-                  // Complete
-                  mainWindow.webContents.send('complete');
-                })
-              })
+              //     // Complete
+              //     mainWindow.webContents.send('complete');
+              //   })
+              // })
             })
           })
       })
